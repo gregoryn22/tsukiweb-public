@@ -12,12 +12,18 @@ import { BBTypeWriter } from "@tsukiweb/common/utils/Bbcode";
 
 const MAX_DELAY = 3000
 const DELAY_STEP = 100
+const TEXT_SCALE_MIN = 70
+const TEXT_SCALE_MAX = 150
+const TEXT_SCALE_STEP = 5
+const TEXT_WINDOW_MAX = 90
+const TEXT_WINDOW_STEP = 5
 
 const ConfigGameTab = () => {
 	const [showLanguage, setShowLanguage] = useState<boolean>(false)
 	const strings = useStrings()
 	const { conf, update, reset } = useConfig(settings,
-		['textSpeed', 'fixedRatio', 'autoClickDelay', 'nextPageDelay'])
+		['textSpeed', 'fixedRatio', 'autoClickDelay', 'nextPageDelay',
+		 'textScale', 'textWindowOpacity', 'ambientFill'])
 	const isFullscreen = useIsFullscreen()
 	
 	const msToS = (ms: number)=>
@@ -26,6 +32,9 @@ const ConfigGameTab = () => {
 	const adjustDelay = (key: 'autoClickDelay' | 'nextPageDelay', delta: number) => {
 		const newVal = Math.max(0, Math.min(MAX_DELAY, conf[key] + delta))
 		update(key, newVal)
+	}
+	const adjustRange = (key: 'textScale' | 'textWindowOpacity', delta: number, min: number, max: number) => {
+		update(key, Math.max(min, Math.min(max, conf[key] + delta)))
 	}
 	const adjustTextSpeed = (delta: number)=> {
 		const i = textSpeedIndex + delta
@@ -78,6 +87,42 @@ const ConfigGameTab = () => {
 						{ label: strings.config["ratio-4-3"], value: ViewRatio.fourByThree },
 						{ label: strings.config["ratio-16-9"], value: ViewRatio.sixteenByNine }
 					]}
+				/>
+			</ConfigItem>
+
+			<ConfigItem label={strings.config["ambient-fill"]}>
+				<ConfigButtons
+					currentValue={conf.ambientFill}
+					onChange={v => update('ambientFill', v)}
+					btns={[
+						{ label: strings.config.on, value: true },
+						{ label: strings.config.off, value: false },
+					]}
+					disabled={conf.fixedRatio == ViewRatio.unconstrained}
+				/>
+			</ConfigItem>
+
+			<ConfigItem label={strings.config["text-size"].replace('%0', conf.textScale.toString())}>
+				<ConfigRange
+					min={TEXT_SCALE_MIN}
+					max={TEXT_SCALE_MAX}
+					step={TEXT_SCALE_STEP}
+					value={conf.textScale}
+					onDecrement={() => adjustRange('textScale', -TEXT_SCALE_STEP, TEXT_SCALE_MIN, TEXT_SCALE_MAX)}
+					onIncrement={() => adjustRange('textScale', TEXT_SCALE_STEP, TEXT_SCALE_MIN, TEXT_SCALE_MAX)}
+					onChange={e => update('textScale', parseInt(e.target.value))}
+				/>
+			</ConfigItem>
+
+			<ConfigItem label={strings.config["text-window-opacity"].replace('%0', conf.textWindowOpacity.toString())}>
+				<ConfigRange
+					min={0}
+					max={TEXT_WINDOW_MAX}
+					step={TEXT_WINDOW_STEP}
+					value={conf.textWindowOpacity}
+					onDecrement={() => adjustRange('textWindowOpacity', -TEXT_WINDOW_STEP, 0, TEXT_WINDOW_MAX)}
+					onIncrement={() => adjustRange('textWindowOpacity', TEXT_WINDOW_STEP, 0, TEXT_WINDOW_MAX)}
+					onChange={e => update('textWindowOpacity', parseInt(e.target.value))}
 				/>
 			</ConfigItem>
 

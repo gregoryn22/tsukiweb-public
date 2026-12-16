@@ -51,11 +51,58 @@
 	}
 }
 
+@keyframes ambient-fade-in {
+	from { opacity: 0; }
+}
+
 .window {
 	color: var(--text-color);
+	// text window backdrop, its darkness is set by the user (settings.textWindowOpacity).
+	// Declared on .window so the inline values set there are picked up.
+	--text-window-alpha: 0.42;
+	--text-window-bg: linear-gradient(90deg,
+		rgb(0 0 0 / calc(var(--text-window-alpha) * 0.24)) 0%,
+		rgb(0 0 0 / calc(var(--text-window-alpha) * 0.72)) 4%,
+		rgb(0 0 0 / var(--text-window-alpha)) 8%,
+		rgb(0 0 0 / var(--text-window-alpha)) 92%,
+		rgb(0 0 0 / calc(var(--text-window-alpha) * 0.72)) 96%,
+		rgb(0 0 0 / calc(var(--text-window-alpha) * 0.24)) 100%);
+	--text-window-bg-portrait: linear-gradient(90deg,
+		rgb(0 0 0 / var(--text-window-alpha)) 0%,
+		rgb(0 0 0 / var(--text-window-alpha)) 100%);
+	--text-scale: 1;
 	display: flex;
 	background-color: #000;
 	isolation: isolate;
+	
+	// blurred copy of the scene behind the bars of a fixed-ratio window
+	.ambient-fill {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		pointer-events: none;
+
+		img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transform: scale(1.15); // hide the faded edges of the blur
+			filter: blur(40px) brightness(0.45) saturate(1.2);
+
+			&.fade-in {
+				animation: ambient-fade-in .6s ease-out;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			img.fade-in {
+				animation: none;
+			}
+		}
+	}
 	
 	.layer {
 		width: 100%;

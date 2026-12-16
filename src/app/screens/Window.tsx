@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useRef, useMemo, useSyncExternalStore } from 'react';
+import { CSSProperties, Fragment, useCallback, useRef, useMemo, useSyncExternalStore } from 'react';
 import * as m from "motion/react-m"
 import '@features/game/styles/game.scss';
 import { HiMenu } from 'react-icons/hi';
@@ -8,7 +8,7 @@ import { history } from 'engine/history';
 import { isPDScene } from 'engine/utils';
 import actions, { ShowLayers } from 'features/game/utils/window-actions';
 import { settings } from 'engine/settings';
-import { useObserver } from '@tsukiweb/common/utils/Observer';
+import { useObserved, useObserver } from '@tsukiweb/common/utils/Observer';
 import { RatioContainer } from '@tsukiweb/common/ui-core';
 import MenuLayer from 'features/game/components/layers/MenuLayer';
 import SavesLayer from 'features/game/components/layers/SavesLayer';
@@ -20,6 +20,7 @@ import ChoicesLayer from 'features/game/components/layers/ChoicesLayer';
 import ConfigLayer from 'features/game/components/layers/ConfigLayer';
 import HistoryLayer from 'features/game/components/layers/HistoryLayer';
 import TextLayer from 'features/game/components/layers/TextLayer';
+import AmbientFillLayer from 'features/game/components/layers/AmbientFillLayer';
 import { SCREEN, displayMode } from 'app/utils/display';
 import { useScreenAutoNavigate } from 'app/hooks';
 import { InGameLayersHandler } from "@tsukiweb/common/utils/InGameLayersHandler";
@@ -76,14 +77,23 @@ const Window = () => {
 
 	const topLayer = layers.topLayer
 
+	const [textScale] = useObserved(settings, 'textScale')
+	const [textWindowOpacity] = useObserved(settings, 'textWindowOpacity')
+	const readingStyle = {
+		'--text-scale': textScale / 100,
+		'--text-window-alpha': textWindowOpacity / 100,
+	} as CSSProperties
+
 	return (
 		<m.div
 			className="page window" ref={rootRef}
+			style={readingStyle}
 			initial={{opacity: 0}}
 			animate={{opacity: 1}}
 			exit={{opacity: 0}}
 			transition={{duration: 0.3}}>
 			<Fragment key={script.uid}>
+				<AmbientFillLayer script={script} />
 				<RatioContainer obj={settings} onClick={()=> actionsHandler.next()}>
 					<GraphicsLayer script={script} />
 					<TextLayer
