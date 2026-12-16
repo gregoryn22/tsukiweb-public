@@ -17,6 +17,12 @@ class Settings extends SettingsBase {
   
   eventImages: Array<string> = new Array()
 
+  // reading comfort
+  textScale: number = 100 // percentage of the default text size
+  textWindowOpacity: number = 42 // darkness of the text window, in %
+  // fill the bars around a fixed-ratio window with a blurred copy of the scene
+  ambientFill: boolean = true
+
   override getDiff() {
     const diff = super.getDiff()
     diff.language = this.language // force language to be stored

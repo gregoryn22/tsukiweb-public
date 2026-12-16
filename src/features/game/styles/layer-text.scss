@@ -2,7 +2,7 @@
 
 @mixin game-text {
 	font-family: var(--game-font), sans-serif;
-	font-size: clamp(1.05em, min(2.4cqw, 3.8cqh), 1.9em);
+	font-size: calc(clamp(1.05em, min(2.4cqw, 3.8cqh), 1.9em) * var(--text-scale, 1));
 	line-height: 1.94;
 	letter-spacing: 1px;
 	--sc: #000;
@@ -24,7 +24,7 @@
 	}
 
 	@include mobile-portrait {
-		font-size: min(2.15cqh, 1.5em);
+		font-size: calc(min(2.15cqh, 1.5em) * var(--text-scale, 1));
 		line-height: 1.8;
 	}
 }
@@ -35,7 +35,7 @@
 	pointer-events: auto;
 	transition: opacity var(--transition-time) ease-out;
 	user-select: none;
-	background-image: var(--text-bg);
+	background-image: var(--text-window-bg);
 	padding: 8cqmin 6cqmin;
 	overflow-x: hidden;
 	touch-action: manipulation;
@@ -66,7 +66,7 @@
 
 		.text-container {
 			max-width: unset;
-			font-size: clamp(1em, 4.7vmin, 1.5em);
+			font-size: calc(clamp(1em, 4.7vmin, 1.5em) * var(--text-scale, 1));
 			padding: 1rem 1.5rem;
 		}
 
@@ -89,7 +89,7 @@
 	}
 
 	@include mobile-portrait {
-		--text-bg: var(--text-bg-portrait);
+		--text-window-bg: var(--text-window-bg-portrait);
 		padding-block: 12cqmin;
 	}
 	@include mobile-landscape {
