@@ -1,0 +1,190 @@
+@use '@tsukiweb/common/ui-core/styles/_mixins.scss' as *;
+
+#music-room {
+	height: 100%;
+	min-height: 0;
+	min-width: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	padding-top: .5rem;
+	padding-right: var(--extra-bleed);
+
+	section {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-y: auto;
+		scrollbar-gutter: stable;
+		padding: .4em var(--page-padding) 1rem;
+	}
+
+	.track-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+		gap: 6px;
+	}
+
+	.track {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		gap: .6em;
+		padding: .55em .8em;
+		text-align: left;
+		color: var(--text-color);
+		background: var(--surface-light);
+		border: 1px solid var(--separator);
+		transition: background-color .15s ease-out, border-color .15s ease-out;
+		cursor: pointer;
+
+		&:hover, &:focus-visible, .keyboard-navigating &:focus {
+			background: var(--surface-light-active);
+		}
+		&:focus-visible, .keyboard-navigating &:focus {
+			outline: 1px solid var(--color-link);
+		}
+		&.active {
+			background: var(--surface-dark);
+			border-color: var(--theme-cyan, var(--color-link));
+			color: var(--theme-cyan, var(--color-link));
+			box-shadow: 0 0 10px var(--theme-glow, transparent);
+		}
+
+		.track-icon {
+			display: inline-flex;
+			font-size: 1.3em;
+			opacity: .75;
+		}
+		&.active .track-num, &.active .track-name small {
+			color: inherit;
+			opacity: .8;
+		}
+		&.active .track-icon {
+			opacity: 1;
+			color: var(--theme-cyan, var(--color-link));
+		}
+		.track-num {
+			font-size: .85em;
+			color: var(--text-muted);
+			font-variant-numeric: tabular-nums;
+		}
+		.track-name {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			line-height: 1.25;
+			small {
+				font-size: .75em;
+				color: var(--text-muted);
+			}
+		}
+		.track-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: .25em;
+			font-size: .8em;
+			color: var(--text-muted);
+		}
+	}
+
+	.eq {
+		display: inline-flex;
+		align-items: flex-end;
+		gap: 2px;
+		height: 1em;
+		i {
+			display: block;
+			width: 3px;
+			height: 100%;
+			background: var(--theme-cyan, var(--color-link));
+			animation: music-room-eq .9s ease-in-out infinite;
+			transform-origin: bottom;
+			&:nth-child(2) { animation-delay: -.3s; }
+			&:nth-child(3) { animation-delay: -.6s; }
+		}
+	}
+
+	.player {
+		flex: 0 0 auto;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			"now controls"
+			"seek seek";
+		align-items: center;
+		gap: .3rem 1rem;
+		margin: 0 var(--page-padding) .6rem;
+		padding: .6rem .9rem;
+		background: var(--surface-dark);
+		border: 1px solid var(--separator);
+
+		&.idle .seek { opacity: .4; }
+	}
+
+	.now-playing {
+		grid-area: now;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		.np-track { font-size: 1.1em; }
+		.np-source, .np-hint { color: var(--text-muted); font-size: .9em; }
+		.np-error { color: var(--attention, #e66); font-size: .85em; }
+	}
+
+	.controls {
+		grid-area: controls;
+		display: flex;
+		align-items: center;
+		gap: .25rem;
+
+		button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.6em;
+			padding: .2em;
+			color: var(--text-color);
+			background: none;
+			border: none;
+			border-radius: 50%;
+			cursor: pointer;
+			&:hover:not(:disabled), &:focus-visible {
+				background: var(--surface-light-active);
+			}
+			&:disabled { opacity: .35; cursor: default; }
+			&.play { font-size: 2em; }
+			&.repeat.off { opacity: .45; }
+		}
+	}
+
+	.seek {
+		grid-area: seek;
+		display: flex;
+		align-items: center;
+		gap: .6em;
+		.time {
+			font-size: .85em;
+			color: var(--text-muted);
+			font-variant-numeric: tabular-nums;
+			min-width: 3.2em;
+			text-align: center;
+		}
+		input[type=range] {
+			flex: 1;
+			accent-color: var(--theme-cyan, var(--color-link));
+		}
+	}
+}
+
+@keyframes music-room-eq {
+	0%, 100% { transform: scaleY(.3); }
+	50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#music-room .eq i { animation: none; }
+}

@@ -36,7 +36,22 @@
     "gallery": "畫廊",
     "endings": "結局清單",
     "scenes": "流程圖",
-    "eclipse": "月蝕"
+    "eclipse": "月蝕",
+    "music": "音樂鑑賞"
+  },
+  "music": {
+    "track": "曲目 %0",
+    "title-theme": "標題曲",
+    "hint": "選擇曲目播放",
+    "error": "無法載入此曲目。",
+    "play": "播放",
+    "pause": "暫停",
+    "previous": "上一首",
+    "next": "下一首",
+    "repeat-one": "循環：單曲",
+    "repeat-all": "循環：全部",
+    "repeat-off": "循環：關閉",
+    "seek": "播放位置"
   },
   "config": {
     "on": "開啟",
