@@ -9,7 +9,7 @@ import { TrackSourceId, useStrings } from 'translation/lang'
 import { SCREEN } from 'app/utils/display'
 import { useScreenAutoNavigate } from 'app/hooks'
 import { useMusicPlayer } from 'features/music-room/hooks'
-import { formatTime, titleTrackNumber, TRACK_NUMBERS } from 'features/music-room/utils/player'
+import { formatTime, titleTrackNumber, trackTitle, TRACK_NUMBERS } from 'features/music-room/utils/player'
 
 const SOURCES: TrackSourceId[] = ["original", "everafter", "tsukibako"]
 
@@ -22,7 +22,13 @@ const MusicRoomScreen = () => {
 	const m = strings.music
 
 	const sourceName = (id: TrackSourceId) => strings.config["track-sources"][id]
-	const trackName = (n: number) => m.track.replace('%0', n.toString().padStart(2, '0'))
+	const trackNumber = (n: number) => n.toString().padStart(2, '0')
+	const trackName = (src: TrackSourceId, n: number) =>
+		trackTitle(src, n)?.[1] ?? m.track.replace('%0', trackNumber(n))
+	const trackSubtitle = (src: TrackSourceId, n: number) => {
+		const title = trackTitle(src, n)
+		return title && title[0] != title[1] ? title[0] : undefined
+	}
 
 	const tabs = SOURCES.map(id => ({ label: sourceName(id), value: id, audio }))
 
@@ -51,7 +57,11 @@ const MusicRoomScreen = () => {
 									<span className="track-icon" aria-hidden>
 										{active && player.playing ? <MdPause /> : <MdPlayArrow />}
 									</span>
-									<span className="track-name">{trackName(n)}</span>
+									<span className="track-num">{trackNumber(n)}</span>
+									<span className="track-name">
+										{trackName(source, n)}
+										{trackSubtitle(source, n) && <small lang="ja">{trackSubtitle(source, n)}</small>}
+									</span>
 									{n == titleTrack &&
 										<span className="track-badge" title={m["title-theme"]}>
 											<MdStar aria-hidden /> {m["title-theme"]}
@@ -68,8 +78,10 @@ const MusicRoomScreen = () => {
 			<div className={classNames("player", { idle: !current })}>
 				<div className="now-playing">
 					{current ? <>
-						<span className="np-track">{trackName(current.track)}</span>
-						<span className="np-source">{sourceName(current.source)}</span>
+						<span className="np-track">{trackName(current.source, current.track)}</span>
+						<span className="np-source">
+							{sourceName(current.source)} · {m.track.replace('%0', trackNumber(current.track))}
+						</span>
 					</> : <span className="np-hint">{m.hint}</span>}
 					{player.error && <span className="np-error">{m.error}</span>}
 				</div>

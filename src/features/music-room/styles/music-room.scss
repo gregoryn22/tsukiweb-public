@@ -58,13 +58,29 @@
 			font-size: 1.3em;
 			opacity: .75;
 		}
+		&.active .track-num, &.active .track-name small {
+			color: inherit;
+			opacity: .8;
+		}
 		&.active .track-icon {
 			opacity: 1;
 			color: var(--theme-cyan, var(--color-link));
 		}
+		.track-num {
+			font-size: .85em;
+			color: var(--text-muted);
+			font-variant-numeric: tabular-nums;
+		}
 		.track-name {
 			flex: 1;
-			font-variant-numeric: tabular-nums;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			line-height: 1.25;
+			small {
+				font-size: .75em;
+				color: var(--text-muted);
+			}
 		}
 		.track-badge {
 			display: inline-flex;
