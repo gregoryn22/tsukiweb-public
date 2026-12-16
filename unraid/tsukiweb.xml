@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>tsukiweb</Name>
+  <Repository>ghcr.io/gregoryn22/tsukiweb-public:latest</Repository>
+  <Registry>https://github.com/gregoryn22/tsukiweb-public/pkgs/container/tsukiweb-public</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/gregoryn22/tsukiweb-public/issues</Support>
+  <Project>https://github.com/gregoryn22/tsukiweb-public</Project>
+  <Overview>Web port of a classic visual novel, built from the gregoryn22 fork of tsukiweb-public. Serves the game with nginx on port 80. Game assets are not bundled: they are fetched from the official tsukiweb server and cached locally in the cache folder.</Overview>
+  <Category>GameServers: Other:</Category>
+  <WebUI>http://[IP]:[PORT:80]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/gregoryn22/tsukiweb-public/main/unraid/tsukiweb.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/gregoryn22/tsukiweb-public/main/public/icons/icon_256_maskable.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="WebUI port" Target="80" Default="8080" Mode="tcp" Description="Port the game is served on." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Asset cache" Target="/var/cache/nginx" Default="/mnt/user/appdata/tsukiweb/cache" Mode="rw" Description="Where downloaded game assets (images, audio) are cached so they are only fetched once." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/tsukiweb/cache</Config>
+</Container>
