@@ -30,6 +30,7 @@ function useExtraPages(): ExtraPage[] {
 		{ screen: SCREEN.ENDINGS, id: "extra-endings", label: strings.extra.endings, attention: eclipseUnlocked },
 		{ screen: SCREEN.SCENES, id: "extra-scenes", label: strings.extra.scenes },
 		{ screen: SCREEN.PLUS_DISC, id: "extra-plus-disc", label: "Plus-Disc" },
+		{ screen: SCREEN.MUSIC, id: "extra-music", label: strings.extra.music },
 	]
 }
 

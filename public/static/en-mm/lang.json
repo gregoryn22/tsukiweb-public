@@ -37,7 +37,22 @@
     "gallery": "Gallery",
     "endings": "Endings",
     "scenes": "Flowchart",
-    "eclipse": "Eclipse"
+    "eclipse": "Eclipse",
+    "music": "Music"
+  },
+  "music": {
+    "track": "Track %0",
+    "title-theme": "Title theme",
+    "hint": "Pick a track to play it",
+    "error": "This track could not be loaded.",
+    "play": "Play",
+    "pause": "Pause",
+    "previous": "Previous track",
+    "next": "Next track",
+    "repeat-one": "Repeat: this track",
+    "repeat-all": "Repeat: all tracks",
+    "repeat-off": "Repeat: off",
+    "seek": "Position"
   },
   "config": {
     "on": "On",

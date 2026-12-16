@@ -12,6 +12,7 @@ import FlowchartScreen from "app/screens/FlowchartScreen";
 import GalleryScreen from "app/screens/GalleryScreen";
 import LoadScreen from "app/screens/LoadScreen";
 import PlusDiscScreen from "app/screens/PlusDiscScreen";
+import MusicRoomScreen from "app/screens/MusicRoomScreen";
 import SceneReplayScreen from "app/screens/SceneReplayScreen";
 import TitleMenuScreen from "app/screens/TitleMenuScreen";
 import Window from "app/screens/Window";
@@ -43,7 +44,7 @@ const AnimatedRoutes = () => {
 		setShowDisclaimer(false)
 	}, [])
 
-	const isExtra = [SCREEN.GALLERY, SCREEN.ENDINGS, SCREEN.SCENES, SCREEN.PLUS_DISC].some(path =>
+	const isExtra = [SCREEN.GALLERY, SCREEN.ENDINGS, SCREEN.SCENES, SCREEN.PLUS_DISC, SCREEN.MUSIC].some(path =>
 		pathname.startsWith(path)
 	)
 	const keyPresence = isExtra ? "extra" : pathname
@@ -79,6 +80,9 @@ const AnimatedRoutes = () => {
 					</Route>
 					<Route path={SCREEN.PLUS_DISC}>
 						<ExtraShell><PlusDiscScreen /></ExtraShell>
+					</Route>
+					<Route path={SCREEN.MUSIC}>
+						<ExtraShell><MusicRoomScreen /></ExtraShell>
 					</Route>
 
 					<Route path={SCREEN.WINDOW}>

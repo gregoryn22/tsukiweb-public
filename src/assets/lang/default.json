@@ -36,7 +36,22 @@
     "gallery": "",
     "endings": "",
     "scenes": "",
-    "eclipse": ""
+    "eclipse": "",
+    "music": ""
+  },
+  "music": {
+    "track": "",
+    "title-theme": "",
+    "hint": "",
+    "error": "",
+    "play": "",
+    "pause": "",
+    "previous": "",
+    "next": "",
+    "repeat-one": "",
+    "repeat-all": "",
+    "repeat-off": "",
+    "seek": ""
   },
   "config": {
     "on": "",

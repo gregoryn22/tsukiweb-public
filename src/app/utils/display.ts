@@ -7,6 +7,7 @@ export enum SCREEN {
   ENDINGS = "/endings",
   SCENES = "/scenes",
   PLUS_DISC = "/plus-disc",
+  MUSIC = "/music",
 }
 
 export const displayMode: {

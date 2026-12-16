@@ -36,7 +36,22 @@
     "gallery": "画廊",
     "endings": "结局列表",
     "scenes": "流程图",
-    "eclipse": "月蚀"
+    "eclipse": "月蚀",
+    "music": "音乐鉴赏"
+  },
+  "music": {
+    "track": "曲目 %0",
+    "title-theme": "标题曲",
+    "hint": "选择曲目播放",
+    "error": "无法加载此曲目。",
+    "play": "播放",
+    "pause": "暂停",
+    "previous": "上一首",
+    "next": "下一首",
+    "repeat-one": "循环：单曲",
+    "repeat-all": "循环：全部",
+    "repeat-off": "循环：关闭",
+    "seek": "播放位置"
   },
   "config": {
     "on": "开启",

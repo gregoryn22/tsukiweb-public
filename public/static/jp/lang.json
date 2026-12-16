@@ -37,7 +37,22 @@
     "gallery": "ギャラリー",
     "endings": "エンディング",
     "scenes": "フローチャート",
-    "eclipse": "Eclipse"
+    "eclipse": "Eclipse",
+    "music": "音楽鑑賞"
+  },
+  "music": {
+    "track": "トラック%0",
+    "title-theme": "タイトル曲",
+    "hint": "曲を選んで再生",
+    "error": "この曲を読み込めませんでした。",
+    "play": "再生",
+    "pause": "一時停止",
+    "previous": "前の曲",
+    "next": "次の曲",
+    "repeat-one": "リピート：1曲",
+    "repeat-all": "リピート：全曲",
+    "repeat-off": "リピート：オフ",
+    "seek": "再生位置"
   },
   "config": {
     "on": "ON",
