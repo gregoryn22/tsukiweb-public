@@ -9,6 +9,8 @@ import ModalLanguageSelection from "../ModalLanguageSelection";
 import { useMemo, useState } from "react";
 import { settings } from "engine/settings";
 import { BBTypeWriter } from "@tsukiweb/common/utils/Bbcode";
+import { toast } from "react-toastify";
+import { isUpscaledArtAvailable } from "translation/assets";
 
 const MAX_DELAY = 3000
 const DELAY_STEP = 100
@@ -23,7 +25,7 @@ const ConfigGameTab = () => {
 	const strings = useStrings()
 	const { conf, update, reset } = useConfig(settings,
 		['textSpeed', 'fixedRatio', 'autoClickDelay', 'nextPageDelay',
-		 'textScale', 'textWindowOpacity', 'ambientFill'])
+		 'textScale', 'textWindowOpacity', 'ambientFill', 'upscaledArt'])
 	const isFullscreen = useIsFullscreen()
 	
 	const msToS = (ms: number)=>
@@ -32,6 +34,16 @@ const ConfigGameTab = () => {
 	const adjustDelay = (key: 'autoClickDelay' | 'nextPageDelay', delta: number) => {
 		const newVal = Math.max(0, Math.min(MAX_DELAY, conf[key] + delta))
 		update(key, newVal)
+	}
+	const setUpscaledArt = async (enable: boolean) => {
+		if (enable && !(await isUpscaledArtAvailable())) {
+			toast(strings.config["upscaled-art-missing"], {
+				toastId: "upscaled-art-missing",
+				type: "warning",
+			})
+			return
+		}
+		update('upscaledArt', enable)
 	}
 	const adjustRange = (key: 'textScale' | 'textWindowOpacity', delta: number, min: number, max: number) => {
 		update(key, Math.max(min, Math.min(max, conf[key] + delta)))
@@ -99,6 +111,17 @@ const ConfigGameTab = () => {
 						{ label: strings.config.off, value: false },
 					]}
 					disabled={conf.fixedRatio == ViewRatio.unconstrained}
+				/>
+			</ConfigItem>
+
+			<ConfigItem label={strings.config["upscaled-art"]}>
+				<ConfigButtons
+					currentValue={conf.upscaledArt}
+					onChange={setUpscaledArt}
+					btns={[
+						{ label: strings.config.on, value: true },
+						{ label: strings.config.off, value: false },
+					]}
 				/>
 			</ConfigItem>
 

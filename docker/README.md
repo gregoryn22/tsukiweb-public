@@ -63,3 +63,41 @@ GitHub, or log in to `ghcr.io` with a personal access token, before pulling.
 ## Unraid
 
 `unraid/tsukiweb.xml` is an Unraid container template for the prebuilt image.
+
+## Optional upscaled art
+
+Players can turn on **Upscaled art (HD)** in the Game settings to see the
+backgrounds, event CGs and character sprites upscaled 4x (2560×1920) with
+Real-ESRGAN's anime model. The original images and composition are kept: they
+are only enlarged, never cropped or redrawn. The upscaled set is not
+distributed: it is generated from your own copy of the game, and the server
+falls back to the standard images when it is not installed.
+
+1. Generate the images with the asset builder, from the folder that holds
+   `arc.sar`. Run step 1, then step 8. A GPU with Vulkan support is
+   recommended; `realesrgan-ncnn-vulkan` is downloaded automatically.
+
+   ```sh
+   node tools/make-assets.ts "/path/to/Tsukihime/Game"
+   ```
+
+   Step 1 currently has to run on Windows: on Linux and macOS the archive
+   extractor writes file names containing backslashes.
+
+   The result is written to `public/static/jp/images_hd/` (about 600 webp
+   files, `bg/`, `event/` and `tachi/`).
+
+2. Copy that folder to the server and mount it read-only at
+   `/usr/share/nginx/html/static/jp/images_hd`:
+
+   ```sh
+   docker run -p 8080:80 \
+     -v tsukiweb_cache:/var/cache/nginx \
+     -v /path/to/images_hd:/usr/share/nginx/html/static/jp/images_hd:ro \
+     ghcr.io/<owner>/<repo>:latest
+   ```
+
+   The Unraid template has an **Upscaled art** path for this
+   (default `/mnt/user/appdata/tsukiweb/images_hd`).
+
+The setting can only be turned on when the server has the upscaled images.
