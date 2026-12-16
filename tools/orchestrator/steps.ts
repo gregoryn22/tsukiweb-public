@@ -12,8 +12,11 @@ import { main as runSceneScripts } from '../helpers/convert-scripts/processing/s
 import type { Scene } from '@tsukiweb/common/tools/generate-thumbnails/processor.ts'
 import { convertAudioTree } from '@tsukiweb/common/tools/convert-audio/converter.ts'
 import { upscaleImages } from '@tsukiweb/common/tools/upscale-images/waifu2x.ts'
+import { upscaleHdImages } from '../helpers/upscale-hd/upscale-hd.ts'
 import {
   FFMPEG_AUDIO_ARGS,
+  HD_WEBP_QUALITY,
+  REALESRGAN_ARGS,
   WAIFU2X_ARGS,
   BASE_LANG,
   imagePathsForLanguage,
@@ -323,6 +326,26 @@ export function createSteps(context: StepContext): OrchestratorStep[] {
           : [check(false, 'no CD files')])
       },
       run: async () => runCdConversion(context),
+    },
+    {
+      id: 8,
+      title: 'Upscale images for the optional HD art (Real-ESRGAN)',
+      dependsOn: [1],
+      canRun: async () => combine([
+        await tools.realesrgan.check(),
+        ...(await imageDirChecks(paths)),
+      ]),
+      isDone: async () => combine([
+        await nonEmptyDirCheck(paths.imagesHd),
+      ]),
+      run: async () => upscaleHdImages(
+        await tools.realesrgan.executable(),
+        REALESRGAN_ARGS,
+        paths.img,
+        paths.imgX4,
+        paths.imagesHd,
+        HD_WEBP_QUALITY,
+      ),
     },
   ]
 }

@@ -22,6 +22,8 @@ class Settings extends SettingsBase {
   textWindowOpacity: number = 42 // darkness of the text window, in %
   // fill the bars around a fixed-ratio window with a blurred copy of the scene
   ambientFill: boolean = true
+  // use the optional upscaled image set (static/jp/images_hd) when installed
+  upscaledArt: boolean = false
 
   override getDiff() {
     const diff = super.getDiff()

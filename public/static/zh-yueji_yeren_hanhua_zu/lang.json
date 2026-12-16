@@ -73,6 +73,8 @@
     "text-size": "文字大小：%0%",
     "text-window-opacity": "文本框浓度：%0%",
     "ambient-fill": "用模糊背景填充两侧",
+    "upscaled-art": "高清放大图像 (HD)",
+    "upscaled-art-missing": "此服务器未安装高清图像。",
     "auto-play-delay-text": "自动播放文字停留时间：%0秒",
     "auto-play-delay-page": "自动播放翻页间隔：%0秒",
     "adult-title": "成人内容设置",

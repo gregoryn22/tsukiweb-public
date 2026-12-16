@@ -22,4 +22,5 @@
   <Requires/>
   <Config Name="WebUI port" Target="80" Default="8080" Mode="tcp" Description="Port the game is served on." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Asset cache" Target="/var/cache/nginx" Default="/mnt/user/appdata/tsukiweb/cache" Mode="rw" Description="Where downloaded game assets (images, audio) are cached so they are only fetched once." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/tsukiweb/cache</Config>
+  <Config Name="Upscaled art" Target="/usr/share/nginx/html/static/jp/images_hd" Default="/mnt/user/appdata/tsukiweb/images_hd" Mode="ro" Description="Optional. Folder holding the upscaled image set generated from your own copy of the game (see docker/README.md). Players can then turn on Upscaled art in the game settings. Leave the folder empty to only serve the standard images." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/tsukiweb/images_hd</Config>
 </Container>

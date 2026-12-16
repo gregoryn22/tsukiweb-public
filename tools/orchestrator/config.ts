@@ -1,7 +1,7 @@
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { positionalArgs } from '@tsukiweb/common/tools/orchestrator/runner.ts'
-import { ExternalTool, FFMPEG, WAIFU2X } from '@tsukiweb/common/tools/orchestrator/external-tools.ts'
+import { ExternalTool, FFMPEG, WAIFU2X, type ExternalToolDefinition } from '@tsukiweb/common/tools/orchestrator/external-tools.ts'
 
 export interface CdPaths {
   input: string
@@ -16,11 +16,13 @@ export interface Paths {
   nscript: string
   img: string
   imgX2: string
+  imgX4: string
   sceneAttrs: string
   sceneAssets: string
   staticJp: string
   images: string
   imagesThumb: string
+  imagesHd: string
   flowchartSpritesheets: string
   wave: string
   cds: Record<CdName, CdPaths>
@@ -43,6 +45,31 @@ export const WAIFU2X_ARGS = [
   '-t', '200',
   '-f', 'png',
 ] as const
+
+// Optional upscaled art ("Upscaled art" setting), made from the original
+// 640x480 images with Real-ESRGAN's anime model.
+const REALESRGAN_PLATFORM = ({
+  win32: 'windows',
+  linux: 'ubuntu',
+  darwin: 'macos',
+} as Record<string, string | undefined>)[process.platform]
+
+const REALESRGAN: ExternalToolDefinition = {
+  label: 'realesrgan',
+  executable: process.platform == 'win32' ? 'realesrgan-ncnn-vulkan.exe' : 'realesrgan-ncnn-vulkan',
+  manualUrl: 'https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0',
+  downloadSize: '45MB',
+  archiveUrl: REALESRGAN_PLATFORM
+    ? async () => `https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-${REALESRGAN_PLATFORM}.zip`
+    : undefined,
+}
+
+export const REALESRGAN_ARGS = [
+  '-n', 'realesrgan-x4plus-anime',
+  '-s', '4',
+] as const
+
+export const HD_WEBP_QUALITY = 85
 
 export const FFMPEG_AUDIO_ARGS = [
   '-hide_banner',
@@ -124,6 +151,7 @@ export function buildPaths(): Paths {
     nscript: path.join(game, 'nscript.dat'),
     img: path.join(workspace, BASE_LANG, 'img'),
     imgX2: path.join(workspace, BASE_LANG, 'img_x2'),
+    imgX4: path.join(workspace, BASE_LANG, 'img_x4'),
     sceneAttrs: path.join(REPO_DIR, 'src', 'assets', 'game', 'scene_attrs.json'),
     sceneAssets: path.join(REPO_DIR, 'src', 'assets', 'game'),
 
@@ -131,6 +159,7 @@ export function buildPaths(): Paths {
     staticJp,
     images: path.join(staticJp, 'images'),
     imagesThumb: path.join(staticJp, 'images_thumb'),
+    imagesHd: path.join(staticJp, 'images_hd'),
     flowchartSpritesheets: path.join(PUBLIC_DIR, 'res', 'flowchart-spritesheets'),
     wave: path.join(staticJp, 'wave'),
     cds: Object.fromEntries(CD_NAMES.map(name => [
@@ -149,5 +178,6 @@ export function createTools() {
   return {
     waifu2x: new ExternalTool(WAIFU2X, BIN_DIR),
     ffmpeg: new ExternalTool(FFMPEG, BIN_DIR),
+    realesrgan: new ExternalTool(REALESRGAN, BIN_DIR),
   }
 }

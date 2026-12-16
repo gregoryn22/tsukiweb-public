@@ -76,9 +76,57 @@ export function imageSrc(img: string, res: ResolutionId = "src") {
 
   const dirs = strings.images.dir
   const langDir = Object.hasOwn(dirs, img) ? dirs[img] : dirs[""]
+  if (res == 'src' && settings.upscaledArt && langDir == HD_LANG_DIR)
+    return hdImageSrc(img)
   const folder = res == 'thumb' ? 'images_thumb' : 'images'
   return assetPath(`${langDir}${folder}/${img}.${imageFormat}`)
 }
+
+//________________________________upscaled art__________________________________
+// The optional upscaled image set is not distributed with the game. It is
+// generated from the original game files (step "Upscale images for the
+// optional HD art" of tools/make-assets.ts) and installed by the server owner
+// in static/jp/images_hd/. Only the original (untranslated) images have an
+// upscaled version, and they are always stored as webp.
+
+const HD_LANG_DIR = "./jp/"
+const HD_FOLDER = "images_hd"
+const HD_PROBE_IMAGE = "event/ark_e01"
+
+function hdImageSrc(img: string) {
+  return assetPath(`${HD_LANG_DIR}${HD_FOLDER}/${img}.webp`)
+}
+
+/**
+ * Check whether the upscaled image set is installed on the server.
+ */
+export async function isUpscaledArtAvailable(): Promise<boolean> {
+  try {
+    const response = await fetch(hdImageSrc(HD_PROBE_IMAGE), { method: 'HEAD' })
+    return response.ok && (response.headers.get('content-type') ?? '').startsWith('image/')
+  } catch {
+    return false
+  }
+}
+
+/**
+ * If an upscaled image is missing, load the standard image instead.
+ * Error events do not bubble, so this listens during the capture phase.
+ */
+function fallbackFromMissingHdImage(event: Event) {
+  const target = event.target
+  if (!(target instanceof HTMLImageElement))
+    return
+  const marker = `/${HD_FOLDER}/`
+  const src = target.getAttribute('src') ?? ''
+  const index = src.indexOf(marker)
+  if (index < 0)
+    return
+  const img = src.substring(index + marker.length).replace(/\.webp$/, '')
+  target.src = assetPath(`${HD_LANG_DIR}images/${img}.${imageFormat}`)
+}
+if (typeof window != 'undefined')
+  window.addEventListener('error', fallbackFromMissingHdImage, true)
 
 /**
  * Get the formatted string that replaces the image.

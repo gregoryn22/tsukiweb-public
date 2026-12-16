@@ -10,7 +10,7 @@ const remotePaths: string[] = [
 	'^/static/[^/]+/CD_everafter',
 	'^/static/[^/]+/CD_original',
 	'^/static/[^/]+/CD_tsukibako',
-	'^/static/[^/]+/images',
+	'^/static/[^/]+/images/', // not images_hd: the upscaled art is only served locally
 	'^/static/[^/]+/images_thumb',
 	'^/static/[^/]+/scenes',
 	'^/static/[^/]+/wave',
