@@ -1,0 +1,4 @@
+{
+  "extends": "./tsukiweb-common/tsconfig.json",
+  "files": ["./src/safari.d.ts"]
+}

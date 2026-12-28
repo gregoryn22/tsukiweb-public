@@ -9,9 +9,9 @@
 	"scripts": {
 		"start": "vite",
 		"proxy": "vite --mode proxy",
-		"common:check": "tsc -p tsukiweb-common/tsconfig.json",
+		"common:check": "tsc -p tsconfig.common.json",
 		"common:update": "git submodule update --remote --merge tsukiweb-common && npm install",
-		"build": "tsc -p tsukiweb-common/tsconfig.json && tsc && vite build"
+		"build": "npm run common:check && tsc && vite build"
 	},
 	"dependencies": {
 		"@tanstack/react-virtual": "^3.14.34",
